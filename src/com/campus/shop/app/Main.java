@@ -1,12 +1,14 @@
 package com.campus.shop.app;
 
 import com.campus.shop.model.Date;
+import com.campus.shop.model.PriceChecker;
 import com.campus.shop.model.Product;
 import com.campus.shop.model.Shop;
 import com.campus.shop.util.PriceUtil;
 
 import static com.campus.shop.util.PriceUtil.toBaht;
 import static com.campus.shop.util.PriceUtil.withVat;
+
 
 // StoreReport is in the same package: no import.
 // String and System are in java.lang: no import.
@@ -21,6 +23,8 @@ public class Main {
         System.out.println("Bag 20% off: " + toBaht(PriceUtil.applyDiscount(250.0, 20)));
         System.out.print("Cheaper: ");
         Product.cheaper(p1, p2).printInfo();
+        PriceChecker.isValidPrice(5);
+
 
         Shop s = new Shop("Campus Store");
         s.addProduct(p1);

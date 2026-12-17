@@ -95,7 +95,7 @@ public class SetterTest {
             if (m.getReturnType() != boolean.class) return "sell(int) must return boolean";
             Object p = notebook();                           // stock 20
             Object[][] steps = {{25, false, 20}, {0, false, 20}, {-1, false, 20},
-                                {5, true, 15}, {15, true, 0}, {1, false, 0}};
+                    {5, true, 15}, {15, true, 0}, {1, false, 0}};
             for (Object[] st : steps) {
                 Object r = Check.call(p, "sell", new Class<?>[] {I}, st[0]);
                 if (!st[1].equals(r)) return "sell(" + st[0] + ") returned " + r + ", expected " + st[1];

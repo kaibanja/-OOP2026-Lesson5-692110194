@@ -30,7 +30,7 @@ public class Shop {
 
     Product findByCode(String code) {
         for (int i = 0; i < count; i++) {
-            if (items[i].code.equals(code)) {
+            if (items[i].getCode().equals(code)) {
                 return items[i];
             }
         }

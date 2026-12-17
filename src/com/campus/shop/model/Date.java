@@ -2,9 +2,9 @@ package com.campus.shop.model;
 
 // Our own simple date class. Java also has a class called Date (java.util.Date).
 public class Date {
-    int day;
-    int month;
-    int year;
+   public final int day;
+   public final int month;
+   public final int year;
 
     public Date(int day, int month, int year) {
         this.day = day;

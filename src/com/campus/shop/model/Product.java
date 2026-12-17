@@ -1,14 +1,14 @@
 package com.campus.shop.model;
 
 public class Product {
-    String code;
-    String name;
-    double price;
-    int stock;
-    String category;
+   private final String code;
+   private String name;
+   private double price;
+   private int stock;
+   private String category;
 
-    static int totalProducts = 0;
-    int id;
+   private static int totalProducts = 0;
+   private final int id;
 
     public static final double VAT = 0.07;
     public static final int LOW_STOCK = 5;
@@ -26,6 +26,37 @@ public class Product {
 
     public Product(String code, String name, double price) {
         this(code, name, price, 0, "General");
+    }
+
+    public String getCode() {
+        return code;
+    }
+    public String getName() {
+        return name;
+    }
+    public double getPrice() {
+        return price;
+    }
+    public int getStock() {
+        return stock;
+    }
+    public String getCategory() {
+        return category;
+    }
+    public int getId() {
+        return id;
+    }
+
+    public void setPrice(double price) {
+        if (PriceChecker.isValidPrice(price)) {
+            this.price = price;
+        }
+        // a bad value: do nothing, the old price stays
+    }
+    public void setName(String Name) {
+        if(!Name.equals(" ")){
+            this.name = Name;
+        }
     }
 
     public void printInfo() {
